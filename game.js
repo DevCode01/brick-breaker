@@ -45,9 +45,10 @@ function resetGame() {
     lives: 3,
     level: 1,
     running: false,
+    ballLaunched: false,
     paddleX: W / 2 - PADDLE_W / 2,
     ballX: W / 2,
-    ballY: H - 30,
+    ballY: H - 28 - PADDLE_H - BALL_RADIUS,
     ballDX: BALL_BASE_SPEED * (Math.random() > 0.5 ? 1 : -1),
     ballDY: -BALL_BASE_SPEED,
     bricks: [],
@@ -175,6 +176,14 @@ function ballBrickCollision() {
 function update() {
   if (!game.running) return;
 
+  // Ball stuck to paddle before launch
+  if (!game.ballLaunched) {
+    game.ballX = game.paddleX + PADDLE_W / 2;
+    game.ballY = H - 28 - PADDLE_H - BALL_RADIUS;
+    updateParticles();
+    return;
+  }
+
   // Move ball
   game.ballX += game.ballDX;
   game.ballY += game.ballDY;
@@ -216,12 +225,10 @@ function update() {
 }
 
 function resetBall() {
-  game.ballX = W / 2;
-  game.ballY = H - 50;
-  const speed = BALL_BASE_SPEED + (game.level - 1) * BALL_SPEED_INC;
-  const angle = (Math.random() - 0.5) * 0.8;
-  game.ballDX = Math.sin(angle) * speed;
-  game.ballDY = -speed;
+  game.ballLaunched = false;
+  game.ballX = game.paddleX + PADDLE_W / 2;
+  game.ballY = H - 28 - PADDLE_H - BALL_RADIUS;
+  game.combo = 0;
 }
 
 function gameOver() {
@@ -405,8 +412,27 @@ document.addEventListener('keydown', (e) => {
     game.paddleX = Math.max(0, game.paddleX - 18);
   } else if (e.key === 'ArrowRight' || e.key === 'd') {
     game.paddleX = Math.min(W - PADDLE_W, game.paddleX + 18);
+  } else if ((e.key === ' ' || e.key === 'Space') && game.running && !game.ballLaunched) {
+    e.preventDefault();
+    launchBall();
   }
 });
+
+// Launch ball on click
+canvas.addEventListener('mousedown', () => {
+  if (game.running && !game.ballLaunched) launchBall();
+});
+canvas.addEventListener('touchstart', (e) => {
+  if (game.running && !game.ballLaunched) launchBall();
+});
+
+function launchBall() {
+  game.ballLaunched = true;
+  const angle = (Math.random() - 0.5) * 0.8;
+  const speed = BALL_BASE_SPEED + (game.level - 1) * BALL_SPEED_INC;
+  game.ballDX = Math.sin(angle) * speed;
+  game.ballDY = -speed;
+}
 
 // ─── Game Loop ──────────────────────────────────────────────────────────────
 function loop() {
