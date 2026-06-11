@@ -43,7 +43,8 @@ python3 -m http.server 8080
 | Input | Action |
 |-------|--------|
 | 🖱️ Mouse | Move paddle |
-| 👆 Touch (mobile) | Drag paddle |
+| 🖱️ Click / Space | Launch ball |
+| 👆 Touch (mobile) | Drag paddle + tap to launch |
 | ⬅️ ➡️ / A D | Keyboard left/right |
 
 ## 🛠️ Technologies
@@ -59,6 +60,7 @@ brick-breaker/
 ├── index.html    # Entry point
 ├── style.css     # Visual styling
 ├── game.js       # Full game engine
+├── LICENSE       # MIT license
 └── README.md     # This file
 ```
 
