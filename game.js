@@ -361,6 +361,17 @@ function draw() {
     ctx.fillText(`🔥 x${game.combo}`, W / 2, 30);
   }
 
+  // Ready indicator
+  if (game.running && !game.ballLaunched) {
+    ctx.fillStyle = 'rgba(255, 215, 0, 0.4)';
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    const pulse = Math.sin(Date.now() / 400) * 0.3 + 0.7;
+    ctx.globalAlpha = pulse;
+    ctx.fillText('🖱️ Click or press Space to launch', W / 2, H - 60);
+    ctx.globalAlpha = 1;
+  }
+
   ctx.restore();
 }
 
