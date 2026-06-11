@@ -20,7 +20,8 @@ const PADDLE_W = 110;
 const PADDLE_H = 14;
 const PADDLE_RADIUS = 7;
 const BALL_RADIUS = 8;
-const BALL_SPEED = 5.5;
+const BALL_BASE_SPEED = 5.5;
+const BALL_SPEED_INC = 0.6; // per level
 const BRICK_ROWS = 8;
 const BRICK_COLS = 10;
 const BRICK_W = 68;
@@ -47,8 +48,8 @@ function resetGame() {
     paddleX: W / 2 - PADDLE_W / 2,
     ballX: W / 2,
     ballY: H - 30,
-    ballDX: BALL_SPEED * (Math.random() > 0.5 ? 1 : -1),
-    ballDY: -BALL_SPEED,
+    ballDX: BALL_BASE_SPEED * (Math.random() > 0.5 ? 1 : -1),
+    ballDY: -BALL_BASE_SPEED,
     bricks: [],
     particles: [],
     combo: 0,
@@ -217,9 +218,10 @@ function update() {
 function resetBall() {
   game.ballX = W / 2;
   game.ballY = H - 50;
+  const speed = BALL_BASE_SPEED + (game.level - 1) * BALL_SPEED_INC;
   const angle = (Math.random() - 0.5) * 0.8;
-  game.ballDX = Math.sin(angle) * BALL_SPEED;
-  game.ballDY = -BALL_SPEED;
+  game.ballDX = Math.sin(angle) * speed;
+  game.ballDY = -speed;
 }
 
 function gameOver() {
